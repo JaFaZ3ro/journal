@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- Only this site's own files may load, and only Google Apps Script may be contacted. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; manifest-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#edf1f0" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141a1b" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Journal">
+  <title>Journal</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="app">
+    <header>
+      <button id="open-settings" class="quiet" type="button">Settings</button>
+      <button id="send" class="primary" type="button">Send</button>
+    </header>
+
+    <div id="notice" hidden>
+      <p id="status" role="status"></p>
+      <div id="unsure-choices" hidden>
+        <button id="it-arrived" class="quiet" type="button">It arrived, clear draft</button>
+        <button id="send-again" class="quiet" type="button">Not there, send again</button>
+      </div>
+    </div>
+
+    <input id="title" type="text" maxlength="150" placeholder="Title (optional)" aria-label="Title (optional)" autocomplete="off" enterkeyhint="next">
+    <textarea id="text" placeholder="What's on your mind?" aria-label="Journal entry"></textarea>
+  </main>
+
+  <dialog id="settings" aria-labelledby="settings-heading">
+    <div class="sheet-top">
+      <h1 id="settings-heading">Settings</h1>
+      <button id="close-settings" class="quiet" type="button">Done</button>
+    </div>
+    <label for="sender-link">Sender link</label>
+    <input id="sender-link" type="url" placeholder="https://script.google.com/…/exec" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+    <label for="passcode">Passcode</label>
+    <input id="passcode" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+    <label class="check"><input id="show-passcode" type="checkbox"> Show passcode</label>
+    <p class="hint">Saved as you type, only on this phone.</p>
+    <button id="test" class="primary" type="button">Test</button>
+    <p id="test-status" role="status"></p>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
